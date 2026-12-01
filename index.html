@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Controller Transporter — Web Bluetooth</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="bg-ambient"></div>
+  <div class="bg-grid"></div>
+
+  <main class="container">
+    <!-- Header Aplikasi -->
+    <header class="app-header">
+      <div class="brand">
+        <div class="brand-icon" aria-hidden="true">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="4" y="8" width="16" height="10" rx="3"></rect>
+            <path d="M9 8V5a3 3 0 0 1 6 0v3"></path>
+            <circle cx="9" cy="13" r="1.2" fill="currentColor"></circle>
+            <circle cx="15" cy="13" r="1.2" fill="currentColor"></circle>
+          </svg>
+        </div>
+        <div>
+          <h1>CONTROLLER TRANSPORTER</h1>
+          <p class="subtitle">Kendali nirkabel presisi berbasis Web Bluetooth API</p>
+        </div>
+      </div>
+
+      <button id="simModeBtn" class="btn-sim" type="button" title="Aktifkan mode pengujian tanpa perangkat fisik">
+        <span class="sim-dot"></span>
+        Mode Simulasi
+      </button>
+    </header>
+
+    <!-- Panel Status & Koneksi -->
+    <section class="glass-panel status-panel" aria-label="Status Koneksi Bluetooth">
+      <div class="status-info">
+        <div class="status-badge" id="statusBadge">
+          <span class="status-dot" id="statusDot"></span>
+          <span id="statusText">Status: Terputus</span>
+        </div>
+
+        <div class="last-command-box">
+          <span class="label">Perintah Terakhir:</span>
+          <code id="lastCommand">-</code>
+        </div>
+      </div>
+
+      <div class="connection-actions">
+        <button id="connectBtn" class="btn-primary" type="button">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="6.5 6.5 17.5 17.5 12 23 12 1 17.5 6.5 6.5 17.5"></polyline>
+          </svg>
+          Connect Bluetooth
+        </button>
+        <button id="disconnectBtn" class="btn-disconnect" type="button" disabled>
+          Disconnect
+        </button>
+      </div>
+    </section>
+
+    <!-- Panel Navigasi Utama -->
+    <section class="glass-panel nav-panel" aria-label="Kontrol Navigasi Robot">
+      <div class="panel-header">
+        <span class="panel-title">— NAVIGASI TRANSPORTER</span>
+        <span class="device-name" id="deviceName">Belum ada perangkat</span>
+      </div>
+
+      <div class="dpad-wrapper">
+        <div class="dpad-ring"></div>
+
+        <div class="dpad-grid">
+          <!-- Maju -->
+          <button id="btnForward" class="glass-arrow btn-up" data-cmd="F" data-label="Maju (F)" type="button" aria-label="Maju">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="12" y1="19" x2="12" y2="5"></line>
+              <polyline points="5 12 12 5 19 12"></polyline>
+            </svg>
+            <span class="btn-label">MAJU</span>
+            <kbd>W / ↑</kbd>
+          </button>
+
+          <!-- Kiri -->
+          <button id="btnLeft" class="glass-arrow btn-left" data-cmd="L" data-label="Kiri (L)" type="button" aria-label="Kiri">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="19" y1="12" x2="5" y2="12"></line>
+              <polyline points="12 19 5 12 12 5"></polyline>
+            </svg>
+            <span class="btn-label">KIRI</span>
+            <kbd>A / ←</kbd>
+          </button>
+
+          <!-- Stop -->
+          <button id="btnStop" class="btn-stop" data-cmd="S" data-label="Stop (S)" type="button" aria-label="Stop">
+            <span class="stop-text">STOP</span>
+            <kbd>SPACE</kbd>
+          </button>
+
+          <!-- Kanan -->
+          <button id="btnRight" class="glass-arrow btn-right" data-cmd="R" data-label="Kanan (R)" type="button" aria-label="Kanan">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="5" y1="12" x2="19" y2="12"></line>
+              <polyline points="12 5 19 12 12 19"></polyline>
+            </svg>
+            <span class="btn-label">KANAN</span>
+            <kbd>D / →</kbd>
+          </button>
+
+          <!-- Mundur -->
+          <button id="btnBackward" class="glass-arrow btn-down" data-cmd="B" data-label="Mundur (B)" type="button" aria-label="Mundur">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="12" y1="5" x2="12" y2="19"></line>
+              <polyline points="19 12 12 19 5 12"></polyline>
+            </svg>
+            <span class="btn-label">MUNDUR</span>
+            <kbd>S / ↓</kbd>
+          </button>
+        </div>
+      </div>
+
+      <!-- Panduan Keybind Ringkas -->
+      <footer class="keybind-bar">
+        <span><kbd>W</kbd>/<kbd>↑</kbd> Maju (F)</span>
+        <span><kbd>S</kbd>/<kbd>↓</kbd> Mundur (B)</span>
+        <span><kbd>A</kbd>/<kbd>←</kbd> Kiri (L)</span>
+        <span><kbd>D</kbd>/<kbd>→</kbd> Kanan (R)</span>
+        <span><kbd>Space</kbd>/<kbd>Esc</kbd> Stop (S)</span>
+      </footer>
+    </section>
+
+    <!-- Notifikasi Error / Status -->
+    <div id="toast" class="toast" role="alert" aria-live="assertive"></div>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
