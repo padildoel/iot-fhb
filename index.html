@@ -6,7 +6,7 @@
   <title>Controller Transporter — Web Bluetooth</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -71,69 +71,86 @@
         <span class="device-name" id="deviceName">Belum ada perangkat</span>
       </div>
 
+      <!-- Tombol Emergency Stop (E-STOP) Utama di Atas -->
+      <div class="estop-container">
+        <button id="btnEStop" class="btn-estop" data-cmd="S" data-label="Emergency Stop (S)" type="button">
+          <span class="estop-glow"></span>
+          <div class="estop-content">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+              <polygon points="7.86 2 16.14 2 22 7.86 22 16.14 16.14 22 7.86 22 2 16.14 2 7.86 7.86 2"></polygon>
+              <line x1="12" y1="8" x2="12" y2="12"></line>
+              <line x1="12" y1="16" x2="12.01" y2="16"></line>
+            </svg>
+            <span>EMERGENCY STOP (E-STOP)</span>
+          </div>
+          <kbd>SPACE / ESC</kbd>
+        </button>
+      </div>
+
       <div class="dpad-wrapper">
         <div class="dpad-ring"></div>
 
         <div class="dpad-grid">
-          <!-- Maju -->
+          <!-- Maju (F) -->
           <button id="btnForward" class="glass-arrow btn-up" data-cmd="F" data-label="Maju (F)" type="button" aria-label="Maju">
             <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
               <line x1="12" y1="19" x2="12" y2="5"></line>
               <polyline points="5 12 12 5 19 12"></polyline>
             </svg>
             <span class="btn-label">MAJU</span>
-            <kbd>W / ↑</kbd>
+            <kbd>F</kbd>
           </button>
 
-          <!-- Kiri -->
+          <!-- Kiri (L) -->
           <button id="btnLeft" class="glass-arrow btn-left" data-cmd="L" data-label="Kiri (L)" type="button" aria-label="Kiri">
             <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
               <line x1="19" y1="12" x2="5" y2="12"></line>
               <polyline points="12 19 5 12 12 5"></polyline>
             </svg>
             <span class="btn-label">KIRI</span>
-            <kbd>A / ←</kbd>
+            <kbd>L</kbd>
           </button>
 
-          <!-- Stop -->
+          <!-- Stop Standar (S) di Tengah D-Pad -->
           <button id="btnStop" class="btn-stop" data-cmd="S" data-label="Stop (S)" type="button" aria-label="Stop">
             <span class="stop-text">STOP</span>
-            <kbd>SPACE</kbd>
+            <kbd>S</kbd>
           </button>
 
-          <!-- Kanan -->
+          <!-- Kanan (R) -->
           <button id="btnRight" class="glass-arrow btn-right" data-cmd="R" data-label="Kanan (R)" type="button" aria-label="Kanan">
             <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
               <line x1="5" y1="12" x2="19" y2="12"></line>
               <polyline points="12 5 19 12 12 19"></polyline>
             </svg>
             <span class="btn-label">KANAN</span>
-            <kbd>D / →</kbd>
+            <kbd>R</kbd>
           </button>
 
-          <!-- Mundur -->
+          <!-- Mundur (B) -->
           <button id="btnBackward" class="glass-arrow btn-down" data-cmd="B" data-label="Mundur (B)" type="button" aria-label="Mundur">
             <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
               <line x1="12" y1="5" x2="12" y2="19"></line>
               <polyline points="19 12 12 19 5 12"></polyline>
             </svg>
             <span class="btn-label">MUNDUR</span>
-            <kbd>S / ↓</kbd>
+            <kbd>B</kbd>
           </button>
         </div>
       </div>
 
       <!-- Panduan Keybind Ringkas -->
       <footer class="keybind-bar">
-        <span><kbd>W</kbd>/<kbd>↑</kbd> Maju (F)</span>
-        <span><kbd>S</kbd>/<kbd>↓</kbd> Mundur (B)</span>
-        <span><kbd>A</kbd>/<kbd>←</kbd> Kiri (L)</span>
-        <span><kbd>D</kbd>/<kbd>→</kbd> Kanan (R)</span>
-        <span><kbd>Space</kbd>/<kbd>Esc</kbd> Stop (S)</span>
+        <span><kbd>F</kbd> Maju</span>
+        <span><kbd>B</kbd> Mundur</span>
+        <span><kbd>L</kbd> Kiri</span>
+        <span><kbd>R</kbd> Kanan</span>
+        <span><kbd>S</kbd> Stop</span>
+        <span><kbd>Space</kbd>/<kbd>Esc</kbd> E-Stop</span>
       </footer>
     </section>
 
-    <!-- Notifikasi Error / Status -->
+    <!-- Notifikasi Toast -->
     <div id="toast" class="toast" role="alert" aria-live="assertive"></div>
   </main>
 

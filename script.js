@@ -19,6 +19,7 @@ const statusText = document.getElementById('statusText');
 const deviceNameEl = document.getElementById('deviceName');
 const lastCommandEl = document.getElementById('lastCommand');
 const toastEl = document.getElementById('toast');
+const btnEStop = document.getElementById('btnEStop');
 
 const controlButtons = {
   F: document.getElementById('btnForward'),
@@ -28,18 +29,15 @@ const controlButtons = {
   S: document.getElementById('btnStop')
 };
 
-// Pemetaan Keybind Keyboard ke Karakter Perintah
+// Pemetaan Keybind Sesuai Permintaan (F: Maju, B: Mundur, R: Kanan, L: Kiri, S: Stop, E-Stop: Space/Esc)
 const keyMap = {
-  w: 'F',
-  arrowup: 'F',
-  s: 'B',
-  arrowdown: 'B',
-  a: 'L',
-  arrowleft: 'L',
-  d: 'R',
-  arrowright: 'R',
-  ' ': 'S',
-  escape: 'S'
+  f: 'F',
+  b: 'B',
+  l: 'L',
+  r: 'R',
+  s: 'S',
+  ' ': 'ESTOP',
+  escape: 'ESTOP'
 };
 
 // Menampilkan Notifikasi Toast
@@ -157,7 +155,7 @@ function toggleSimulationMode() {
 
   if (isSimulationMode) {
     updateConnectionUI(true, 'Simulasi Virtual');
-    showToast('Mode Simulasi aktif! Tombol & keybind sekarang dapat diuji.');
+    showToast('Mode Simulasi aktif! Tombol & keybind siap diuji.');
   } else {
     updateConnectionUI(false);
     showToast('Mode Simulasi dimatikan.');
@@ -165,11 +163,10 @@ function toggleSimulationMode() {
 }
 
 // Mengirim Perintah ke Mikrokontroler / Simulasi
-async function sendCommand(cmd) {
+async function sendCommand(cmd, isEmergency = false) {
   const button = controlButtons[cmd];
-  const label = button ? button.dataset.label : cmd;
+  const label = isEmergency ? 'Emergency Stop (S)' : (button ? button.dataset.label : cmd);
 
-  // PERBAIKAN: Validasi menggunakan koneksi ATAU mode simulasi yang aktif
   if (!isConnected && !isSimulationMode) {
     showToast('Error: Aktifkan "Mode Simulasi" atau Hubungkan Bluetooth terlebih dahulu!', true);
     return;
@@ -177,8 +174,10 @@ async function sendCommand(cmd) {
 
   try {
     if (isSimulationMode || !bleCharacteristic) {
-      // Jika mode simulasi aktif, langsung tampilkan di layar tanpa error
       lastCommandEl.textContent = `${label} [Simulasi]`;
+      if (isEmergency) {
+        showToast('EMERGENCY STOP DIAKTIFKAN!', true);
+      }
       return;
     }
 
@@ -192,6 +191,9 @@ async function sendCommand(cmd) {
     }
 
     lastCommandEl.textContent = label;
+    if (isEmergency) {
+      showToast('EMERGENCY STOP TERKIRIM!', true);
+    }
   } catch (error) {
     showToast(`Gagal mengirim perintah (${cmd}): ${error.message}`, true);
   }
@@ -202,43 +204,61 @@ connectBtn.addEventListener('click', connectBluetooth);
 disconnectBtn.addEventListener('click', disconnectBluetooth);
 simModeBtn.addEventListener('click', toggleSimulationMode);
 
-// Event Listener Tombol Navigasi (Klik & Sentuh)
+// Event Listener Tombol Navigasi
 Object.entries(controlButtons).forEach(([cmd, btn]) => {
   if (btn) {
     btn.addEventListener('click', () => sendCommand(cmd));
   }
 });
 
+// Event Listener Tombol Emergency Stop Khusus
+btnEStop.addEventListener('click', () => {
+  btnEStop.classList.add('is-active');
+  setTimeout(() => btnEStop.classList.remove('is-active'), 250);
+  sendCommand('S', true);
+});
+
 // Event Listener Keybind Keyboard
 window.addEventListener('keydown', (event) => {
-  const key = event.key.toLowerCase();
-  const cmd = keyMap[key];
+  // Cegah trigger jika sedang mengetik di input lain (jika ada)
+  if (['INPUT', 'TEXTAREA'].includes(event.target.tagName)) return;
 
-  if (!cmd) return;
+  const key = event.key.toLowerCase();
+  const action = keyMap[key];
+
+  if (!action) return;
 
   event.preventDefault();
 
   if (activeKeys.has(key)) return;
   activeKeys.add(key);
 
-  const targetBtn = controlButtons[cmd];
-  if (targetBtn) {
-    targetBtn.classList.add('is-active');
+  if (action === 'ESTOP') {
+    btnEStop.classList.add('is-active');
+    sendCommand('S', true);
+  } else {
+    const targetBtn = controlButtons[action];
+    if (targetBtn) {
+      targetBtn.classList.add('is-active');
+    }
+    sendCommand(action);
   }
-
-  sendCommand(cmd);
 });
 
 window.addEventListener('keyup', (event) => {
   const key = event.key.toLowerCase();
-  const cmd = keyMap[key];
+  const action = keyMap[key];
 
-  if (!cmd) return;
+  if (!action) return;
 
   activeKeys.delete(key);
 
-  const targetBtn = controlButtons[cmd];
-  if (targetBtn) {
-    targetBtn.classList.remove('is-active');
+  if (action === 'ESTOP') {
+    btnEStop.classList.remove('is-active');
+  } else {
+    const targetBtn = controlButtons[action];
+    if (targetBtn) {
+      targetBtn.classList.remove('is-active');
+    }
   }
 });

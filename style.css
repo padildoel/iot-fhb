@@ -11,8 +11,8 @@
   --glass-border-strong: rgba(255, 255, 255, 0.38);
   --text-white: #ffffff;
   --text-muted: rgba(255, 255, 255, 0.72);
-  --danger-bg: rgba(225, 29, 72, 0.85);
-  --danger-glow: rgba(244, 63, 94, 0.45);
+  --danger-bg: rgba(225, 29, 72, 0.88);
+  --danger-glow: rgba(244, 63, 94, 0.5);
 }
 
 * {
@@ -35,7 +35,6 @@ body {
   overflow-x: hidden;
 }
 
-/* Latar Pencahayaan & Grid Presisi */
 .bg-ambient {
   position: fixed;
   inset: 0;
@@ -148,7 +147,7 @@ body {
   box-shadow: 0 0 8px var(--emerald-bright);
 }
 
-/* Glass Panel Umum */
+/* Glass Panel */
 .glass-panel {
   background: var(--glass-bg);
   backdrop-filter: blur(16px);
@@ -161,7 +160,7 @@ body {
     inset 0 1px 0 rgba(255, 255, 255, 0.16);
 }
 
-/* Status & Koneksi */
+/* Status Panel */
 .status-panel {
   display: flex;
   align-items: center;
@@ -275,7 +274,7 @@ body {
   cursor: not-allowed;
 }
 
-/* Panel Navigasi D-Pad */
+/* Navigasi Panel */
 .nav-panel {
   display: flex;
   flex-direction: column;
@@ -291,7 +290,7 @@ body {
   font-size: 0.78rem;
   letter-spacing: 0.06em;
   color: var(--text-muted);
-  margin-bottom: 24px;
+  margin-bottom: 18px;
 }
 
 .panel-title {
@@ -299,12 +298,69 @@ body {
   color: var(--emerald-bright);
 }
 
+/* Tombol Emergency Stop (E-STOP) */
+.estop-container {
+  width: 100%;
+  margin-bottom: 20px;
+}
+
+.btn-estop {
+  position: relative;
+  width: 100%;
+  padding: 14px 20px;
+  border-radius: 14px;
+  background: linear-gradient(135deg, rgba(225, 29, 72, 0.95), rgba(159, 18, 57, 0.95));
+  border: 2px solid rgba(255, 255, 255, 0.4);
+  color: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  cursor: pointer;
+  box-shadow:
+    0 0 28px rgba(244, 63, 94, 0.45),
+    inset 0 2px 4px rgba(255, 255, 255, 0.35);
+  transition: transform 0.12s ease, box-shadow 0.15s ease, background 0.15s ease;
+  overflow: hidden;
+}
+
+.btn-estop:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 0 36px rgba(244, 63, 94, 0.65);
+}
+
+.btn-estop:active,
+.btn-estop.is-active {
+  transform: scale(0.97);
+  background: linear-gradient(135deg, rgba(190, 18, 60, 1), rgba(136, 19, 55, 1));
+  box-shadow: 0 0 42px rgba(244, 63, 94, 0.9);
+}
+
+.estop-content {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 0.88rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+}
+
+.btn-estop kbd {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.7rem;
+  padding: 3px 8px;
+  border-radius: 6px;
+  background: rgba(0, 0, 0, 0.3);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  color: #ffffff;
+}
+
+/* D-Pad Layout */
 .dpad-wrapper {
   position: relative;
   display: grid;
   place-items: center;
   padding: 14px;
-  margin-bottom: 24px;
+  margin-bottom: 20px;
 }
 
 .dpad-ring {
@@ -326,7 +382,7 @@ body {
   z-index: 1;
 }
 
-/* Efek Kaca (Glassmorphism) pada Tombol Panah */
+/* Glass Arrow Buttons */
 .glass-arrow {
   background: var(--glass-arrow-bg);
   backdrop-filter: blur(14px);
@@ -376,15 +432,16 @@ body {
 
 .glass-arrow kbd {
   font-family: 'JetBrains Mono', monospace;
-  font-size: 0.65rem;
-  padding: 2px 6px;
+  font-size: 0.68rem;
+  padding: 2px 7px;
   border-radius: 5px;
   background: rgba(0, 0, 0, 0.26);
-  color: var(--text-muted);
-  border: 1px solid rgba(255, 255, 255, 0.14);
+  color: var(--emerald-bright);
+  font-weight: 700;
+  border: 1px solid rgba(52, 211, 153, 0.3);
 }
 
-/* Tombol Stop */
+/* Tombol Stop Tengah (S) */
 .btn-stop {
   border-radius: 50%;
   background: var(--danger-bg);
@@ -423,14 +480,14 @@ body {
 
 .btn-stop kbd {
   font-family: 'JetBrains Mono', monospace;
-  font-size: 0.62rem;
-  padding: 1px 5px;
+  font-size: 0.65rem;
+  padding: 1px 6px;
   border-radius: 4px;
   background: rgba(0, 0, 0, 0.25);
-  color: rgba(255, 255, 255, 0.9);
+  color: rgba(255, 255, 255, 0.95);
 }
 
-/* Panduan Keybind */
+/* Keybind Bar */
 .keybind-bar {
   width: 100%;
   display: flex;
@@ -453,7 +510,7 @@ body {
   border: 1px solid rgba(255, 255, 255, 0.2);
 }
 
-/* Notifikasi Toast */
+/* Toast Notification */
 .toast {
   position: fixed;
   bottom: 24px;
@@ -486,7 +543,7 @@ body {
   background: rgba(76, 5, 25, 0.92);
 }
 
-/* Responsif Layar Kecil */
+/* Responsif */
 @media (max-width: 480px) {
   .dpad-grid {
     grid-template-columns: repeat(3, 84px);
